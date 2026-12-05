@@ -47,14 +47,50 @@ Candidate questions to test include whether grouping copied observations reduces
 
 For example, two profiles called `atlas_lab` raise a candidate based on handle reuse. If one publicly links to a case domain, record that link as observed. If a separately controlled source also explicitly identifies the account, show the corroboration and its date in the review panel. A cached copy from the same source adds context and does not count as independent corroboration.
 
+## Product research on accuracy and verification
+
+### Documented patterns in existing systems
+
+| Primary source | Documented behavior | Product decision |
+| --- | --- | --- |
+| Trace | Uses line styles for link verification, indicates whether a relationship cites a source, and exposes sources on hover. Its desktop capture workflow can preserve and re-hash files. | Give each edge a text status and redundant line style. Put the actual excerpt and claim in an inspector. Show capture integrity as a separate field. [Trace maintainer documentation](https://github.com/dlxarl/Trace/blob/main/README.md) |
+| Nightloom | Documents case activity, graph filters for source, observation recency, confidence and Admiralty reliability, and provenance in JSON exports. | Make status, source and recency filterable on both the graph and results table. Preserve them in export so an exported graph still communicates uncertainty. [Nightloom maintainer documentation](https://github.com/TheRealNightmare/nightloom/blob/main/README.md) |
+| Sleuthgraph | Documents an append-only evidence API, SHA-256-addressed objects, and a JSON/CSV evidence ledger export. | Version evidence and reviewer decisions. Display when a capture was superseded or removed under case retention policy. A digest check establishes only whether the bytes match the recorded digest. [Sleuthgraph API documentation](https://github.com/thinkengineio/sleuthgraph-api/blob/main/README.md) |
+| MISP Admiralty taxonomy | Defines separate source-reliability and information-credibility ratings. Both have a category for insufficient basis to assess. Its highest information-credibility rating refers to independent corroboration. | Store credibility at claim level. Allow unknown ratings and show the reason when a rating is assigned. Never treat two copied records as independent support. [MISP taxonomy definition](https://github.com/MISP/misp-taxonomies/blob/main/admiralty-scale/machinetag.json) |
+| W3C PROV and OASIS STIX schemas | PROV describes derivation, attribution and generation. STIX relationship objects identify source, target and optional start/stop times. STIX defines confidence as the creator’s assessment on an integer scale. | Retain the chain from source capture to observation, rule output and review decision. Preserve relationship validity times where known. Keep a STIX confidence value tied to its author on import. Leave native confidence unset on export unless a documented mapping exists. [W3C PROV source](https://github.com/w3c/prov/blob/master/model/prov-dm.html) · [OASIS relationship schema](https://github.com/oasis-open/cti-stix2-json-schemas/blob/master/schemas/sros/relationship.json) · [OASIS common schema](https://github.com/oasis-open/cti-stix2-json-schemas/blob/master/schemas/common/core.json) |
+
+### What a verification result means
+
+Use a precise statement for every edge. **Observed** means a capture directly supports the statement as phrased, for example, “this GitHub profile listed this website on the capture date.” **Inferred** means the rule proposes a distinct relationship, such as shared operation of the profile and domain. **Analyst-confirmed** means a reviewer applied the documented criteria for that specific relationship and recorded the justification. Keep rejected and reopened decisions in the case history. A public field can support the narrow observation while ownership remains unverified. [GitHub official API description](https://github.com/github/rest-api-description/blob/main/descriptions/api.github.com/api.github.com.json)
+
+Distinguish verification basis by relationship type. A captured outbound link supports `profile links to URL`. Shared DNS infrastructure may support `domains use the same provider`. For `same operator`, require evidence that directly addresses operation and document why each independent source supports the claim. In a consented investigation, distinguish verified control at a given time from legal ownership or real-world identity. Keep contradictory, stale, and source-unavailable flags separate from review status. Conflicting evidence should reopen a decision for review or flag it prominently until a reviewer resolves it.
+
+### How the product displays verification
+
+| Surface | What investigators should see |
+| --- | --- |
+| Graph and case table | The exact relationship type, a text status, and warning indicators for conflicts or stale evidence. Use line styles as a secondary cue and provide a keyboard-accessible results table. |
+| Edge inspector | The exact claim, review status, evidence strength, rule version and plain-language rationale. List supporting and contradictory sources, with an independent source count and an explanation of which records share an upstream source. |
+| Evidence detail | Original source URL, relevant excerpt or field path, connector version, retrieval outcome, observed and captured dates, and capture integrity where retention permits. Label cached observations and show when the source was last checked. |
+| Review and export | Confirm, reject or reopen with a recorded rationale and evidence references. Show reviewer and decision date in history. Exports should preserve statuses, citations and redaction markings, including for unresolved relationships that the investigator chooses to include. |
+
+When a provider times out, restricts access or rate-limits a request, show the source as unavailable or rate-limited and retain the previous observation with its age. Never convert the error into a negative relationship. For GitHub, use the documented rate-limit response headers and retry rules. Keep access to source excerpts scoped to the case, and apply the same redaction policy to the inspector and export. [GitHub rate-limit documentation source](https://github.com/github/docs/blob/main/content/rest/using-the-rest-api/rate-limits-for-the-rest-api.md)
+
+### Production acceptance checks
+
+- **Extraction accuracy:** sample source records by connector, field, response type and connector version. Compare displayed values and citations to the captured originals. Report exact field agreement and provenance completeness separately from source coverage.
+- **Relationship accuracy:** measure precision, recall and false positives for each relationship type on adjudicated cases. Include conflicting sources, shared identifiers, recycled handles, stale records and multiple records from one upstream source. Report unresolved and unavailable outcomes alongside accepted and rejected links.
+- **Reviewer accuracy:** have two reviewers independently label a sample. Record agreement and adjudication reasons before using the labels as reference data. Compare decisions made with full rule explanations against decisions made from source lists alone. Measure false confirmations and time to a correct disposition.
+- **Operational reliability:** measure coverage, provider error and stale-evidence rates by connector. Recheck after connector updates or schema changes. Test that corrections preserve review history and that case exports can be traced back to the versions of the evidence and rules used.
+
 ## Feasibility and MVP
 
 A viable student MVP is a single-user, locally hosted web app using Python and FastAPI for connectors and rules, SQLite for cases and evidence, and a TypeScript web graph using Cytoscape.js. These are candidate choices. An edge table and indexed queries can handle a small graph, with a bounded background worker for provider requests.
 
 - **Build first:** create and reopen a case, add multiple usernames/domains/URLs, import cited evidence, and run one public account connector and one DNS connector. Accept email and phone as manually supplied evidence only if the core flow is complete.
-- **Demonstrate end to end:** normalize evidence, propose explainable links, let a reviewer confirm or reject a link, display the graph and a simple evidence timeline, and export a source-linked HTML or JSON report. Provide a case activity log and a case deletion path.
+- **Ship the complete case workflow:** normalize evidence, propose explainable links, let a reviewer confirm or reject a link, display the graph and a simple evidence timeline, and export a source-linked HTML or JSON report. Provide a case activity log and a case deletion path.
 - **Defer:** additional providers, live phone/email enrichment, automated recursive pivoting, collaboration, graph database, AI assistants and polished PDF generation. This keeps provider access, deployment and screening costs within a narrow prototype.
-- **Validate feasibility early:** prototype a recorded provider response and one synthetic case, then check provenance, persistence after restart and export consistency. Use fixtures for the demonstration if live providers are offline or rate-limited. Time-box live integration and prioritize the correlation evaluation.
+- **Validate feasibility early:** prototype a recorded provider response and one synthetic case, then check provenance, persistence after restart and export consistency. Use recorded fixtures for regression testing and verify real connector responses separately. Keep provider failures visible in the live product. Time-box live integration and prioritize the correlation evaluation.
 
 ## Evaluation methodology and success criteria
 
