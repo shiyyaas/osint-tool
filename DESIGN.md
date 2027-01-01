@@ -1,11 +1,11 @@
-# Maxime Heckel — Style Reference
+# Design System — Style Reference
 > blueprint table under a night lamp. Open on an electric-blue WebGL grid, then let looping shader demos glow inside quiet hairline cards on a near-black canvas.
 
 **Theme:** dark
 
 Source measurements are normalized; roles and recommendations are interpreted. Font summary lists are independent, not paired by position. HTML examples are reconstructions, not source components.
 
-Maxime Heckel's portfolio opens as a full-viewport Blueprint Blue #0046b0 WebGL scene, a glass logo floating over a perspective grid with tiny monospaced HUD readouts, before the page cools into a near-black Void Black #060709 canvas. From there the work is the colour: looping shader and raymarching videos fill 12px-radius Card Black #0c0f14 tiles with 1px Hairline Ink #1d212a borders, while text stays in a cool blue-grey ramp from Frost Text #e0ebfd to Steel Mist #8795ad. Inter carries everything at medium weights (500, 510, 560) with slightly negative tracking, and iA Writer Quattro V supplies the dates, labels and coordinate numerals that make the page read like an engineer's lab notebook. A floating glass navigation capsule and a single bevelled Signal Blue #4a80e8 button are the only chrome.
+The design opens as a full-viewport Blueprint Blue #0046b0 WebGL scene, a glass logo floating over a perspective grid with tiny monospaced HUD readouts, before the page cools into a near-black Void Black #060709 canvas. From there the work is the colour: looping shader and raymarching videos fill 12px-radius Card Black #0c0f14 tiles with 1px Hairline Ink #1d212a borders, while text stays in a cool blue-grey ramp from Frost Text #e0ebfd to Steel Mist #8795ad. Inter carries everything at medium weights (500, 510, 560) with slightly negative tracking, and iA Writer Quattro V supplies the dates, labels and coordinate numerals that make the page read like an engineer's lab notebook. A floating glass navigation capsule and a single bevelled Signal Blue #4a80e8 button are the only chrome.
 
 ## Colors
 
@@ -34,7 +34,7 @@ Maxime Heckel's portfolio opens as a full-viewport Blueprint Blue #0046b0 WebGL 
 - **Letter spacing:** -1px to -0.53px at 24px; -0.25px at 18px; +0.3px at 14px nav and footer links
 - **OpenType features:** `"cv05", "cv11"`
 
-### iA Writer Quattro V — iA Writer's quattrospaced face, used for every machine-voice detail: card dates like 07.2025 at 12px/400 with -0.5px tracking, uppercase inspiration tags at 12px/500, footer metadata values, the 'Ask me anything' field at 14px/500 uppercase, and the 8px coordinate numerals on the inspiration board ruler. It is what makes the page feel like a lab notebook.
+### iA Writer Quattro V — A quattrospaced typeface, used for every machine-voice detail: card dates like 07.2025 at 12px/400 with -0.5px tracking, uppercase inspiration tags at 12px/500, footer metadata values, the 'Ask me anything' field at 14px/500 uppercase, and the 8px coordinate numerals on the inspiration board ruler. It is what makes the page feel like a lab notebook.
 - **Substitute:** IBM Plex Mono
 - **Licence:** open (SIL Open Font License); free to use and self-host
 - **Weights:** 400, 500, 525
@@ -100,7 +100,7 @@ A 100vh Blueprint Blue #0046b0 canvas rendering a perspective line grid, a glass
 ### Intro Lead Block
 **Role:** First-person introduction
 
-A narrow centred column on Void Black: the opening paragraph in Inter 24px/500 Frost Text at 36px line-height and -0.25px tracking, then 18px/500 Haze Text #abb5c7 paragraphs at 28.8px line-height, a handwritten signature and the location in iA Writer Quattro V 16px/525.
+A narrow centred column on Void Black: the opening paragraph in Inter 24px/500 Frost Text at 36px line-height and -0.25px tracking, then 18px/500 Haze Text #abb5c7 paragraphs at 28.8px line-height, a handwritten-style signature placeholder and the location in iA Writer Quattro V 16px/525.
 
 ### Chapter Intro Block
 **Role:** Heading and blurb above each work grid
@@ -150,7 +150,7 @@ A near-black field (a hair lighter than Void Black) with 1px Hairline Ink #1d212
 ### Metadata Grid Footer
 **Role:** Site footer with build details and links
 
-A Void Black field crossed by 1px grid lines. A centred panel lists Commit, Browser, Current Time, Dimensions as Inter 14px/560 Frost Text labels over iA Writer Quattro V values in Steel Mist, a dashed divider, then 14px/400 Steel Mist links at +0.3px tracking. Below, the monogram and © line.
+A Void Black field crossed by 1px grid lines. A centred panel lists Commit, Browser, Current Time, Dimensions as Inter 14px/560 Frost Text labels over iA Writer Quattro V values in Steel Mist, a dashed divider, then 14px/400 Steel Mist links at +0.3px tracking. Below, a generic monogram placeholder and © line.
 
 ## Do's and Don'ts
 
@@ -187,15 +187,9 @@ A Void Black field crossed by 1px grid lines. A centred panel lists Commit, Brow
 
 ## Imagery
 
-The imagery is the work itself: autoplaying, looping MP4 captures of WebGL and WebGPU experiments such as glass pills, fluted glass, volumetric clouds, caustics, dithering, pixelated statues and physics toys. Each sits edge to edge in a 12px-radius card with no padding, under a bottom-up black scrim for the title. Colour comes entirely from these renders, from sky blues and lilac clouds to Vermeer-like painted portraits and orange-red product shots. Contribution cards use flat UI screenshots of Docker and Tango over vivid macOS-style gradients. The inspiration board collages tilted 10px-radius prints with monospaced uppercase tag chips. Iconography is thin 1.5px line icons in Frost Text, and the logo is a looping double-stroke monogram rendered as a glass object in the hero.
+The imagery is the work itself: autoplaying, looping MP4 captures of WebGL and WebGPU experiments such as glass pills, fluted glass, volumetric clouds, caustics, dithering, pixelated statues and physics toys. Each sits edge to edge in a 12px-radius card with no padding, under a bottom-up black scrim for the title. Colour comes entirely from these renders, from sky blues and lilac clouds to painterly portraits and orange-red product shots. Contribution cards use flat application UI screenshots over vivid desktop-style gradients. The inspiration board collages tilted 10px-radius prints with monospaced uppercase tag chips. Iconography is thin 1.5px line icons in Frost Text, and the brand mark is a looping double-stroke monogram rendered as a glass object in the hero.
 
 ## Layout
 
 A single centred column on a full-bleed canvas. The hero is a 100vh Blueprint Blue WebGL scene with a fixed, top-centred glass navigation capsule and a two-line uppercase caption pinned bottom-left at the 280px content edge. The intro follows in a narrow ~660px column on Void Black. Work is organised into themed chapters (shader light effects, post-processing, raymarching, interaction patterns), each opening with a 24px heading and a short ~450px blurb, followed by a 1038px-wide card grid that mixes one full-width card, 683px + 329px pairs and triples of 329px cards separated by 16px gaps. Later come an article-title wheel beside a gradient ask-me field, a draggable inspiration collage on a coordinate grid, contribution cards and a short contact block. The footer is a gridded metadata panel. Density is spacious between chapters and compact inside the grids.
 
-## Similar Brands
-
-- **Bruno Simon** — Uses a full-screen interactive WebGL scene as the portfolio itself, with the 3D render carrying the identity.
-- **Lusion** — Shares a dark canvas where real-time 3D and shader renders supply all the colour while the interface stays minimal.
-- **Shadertoy** — Same grid of live shader renders on a dark background, each tile titled with small text below or over the footage.
-- **Rauno Freiberg** — Shares the personal engineer-designer portfolio built from small interaction experiments framed in quiet dark cards.
