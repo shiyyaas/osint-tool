@@ -24,3 +24,10 @@ Run all official project builds, automated build validation, research builds, an
 - Check workflow results and logs before reporting success. Fix failures in the source or workflow, push the correction, and rerun remotely.
 - Use workflow artifacts for development and research testing. Report CI results separately from connector reliability, evidence verification accuracy, correlation accuracy, and live-source performance. Use synthetic or explicitly consented fixtures for investigation tests.
 - Keep credentials, private datasets, sensitive case evidence, and confidential information out of public artifacts and logs. Publish a release only when the owner requests one.
+
+## Documentation and GitHub delivery (required)
+
+- Format all research reports, design specifications, plans, and decision documents for comfortable reading in GitHub's rendered Markdown. Use descriptive headings, short paragraphs, clear lists, compact comparison tables, and a linked contents or section index when a document is long.
+- Give complex screens, workflows, experiments, and findings their own subsections instead of cramming essential details into very wide tables. Include sources, limitations, and clear distinctions between verified findings and proposals.
+- Keep the central research index current and link related documents. Check Markdown structure, internal links, and source references before reporting completion.
+- Commit and push every completed, relevant project artifact, including research notes, plans, design documentation, supporting evidence, and code, to GitHub. Do not leave requested deliverables only in chat or local files. Do not commit credentials, private student information, unlicensed assets, or unrelated files.
